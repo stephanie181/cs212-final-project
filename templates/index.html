@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recycle Right</title>
+  </head>
+  <body>
+    <h1>Recycle Right</h1>
+    <p>Recycling advice here follows Lane County, Oregon rules. Rules differ elsewhere.</p>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+      <input type="file" name="photo" accept="image/*" required />
+      <button type="submit">Check my item</button>
+    </form>
+
+    {% if material %}
+    <h2>This looks like: {{ material }}</h2>
+    <p>Confidence: {{ confidence }}%</p>
+    <p>{{ tip }}</p>
+    {% endif %} {% if message %}
+    <p>{{ message }}</p>
+    {% endif %}
+  </body>
+</html>
