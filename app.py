@@ -10,12 +10,51 @@ app = Flask(__name__)
 model = tf.keras.models.load_model("recycle_model_v4.keras")
 class_names = ["cardboard", "glass", "metal", "paper", "plastic", "trash"]
 recycling_tips = {
-    "cardboard": "Flatten it and keep it dry. Remove any tape or food-soiled parts.  Bin: curbside recycling bin if you have pickup, otherwise take it to the transfer station.",
-    "glass": "Rinse it and let it drip dry. Bottles and jars only, any color. No window glass, vases, Pyrex, light bulbs, or drinking glasses. Bin: curbside recycling box if you have pickup, otherwise take it to the transfer station.",
-    "metal": "Metals must be LESS than 10 lbs. in weight & under 18” in length. Food cans should be rinsed & free of food residue. Lids & labels are ok. Small scrap metal may include: license plates, empty paint cans (wiped clean), metal water bottles, metal pipe pieces. Bin: curbside recycling box if you have pickup, otherwise take it to the transfer station.",
-    "paper": "Item must be clean, dry, and free of food. Common examples: newspaper, magazines, office paper, junk mail, cereal boxes. Not accepted: shredded paper, paper plates, cups, napkins, tissues, waxed cardboard, and food-stained paper. Bin: curbside recycling box if you have pickup, otherwise take it to the transfer station.",
-    "plastic": "Rinse and dry it. Bottles, jars, jugs, tubs, and pots only, at least 2 by 2 inches, with the cap twisted on. Don't flatten them. Only plastics marked #1, #2, or #5 are accepted, and straws are not recyclable. Bin: curbside recycling box if you have pickup, otherwise take it to the transfer station. Plastic bags and film do not go in the bin. Take them to a store drop-off like Albertsons, Safeway, Fred Meyer, or Winco.",
-    "trash": "This can't be recycled. Put it in the regular garbage. If it's food-stained or has mixed materials, it usually belongs here too."
+    "cardboard": [
+    "Flatten it and keep it dry.",
+    "Remove any tape or food-soiled parts.",
+    "Bin: curbside recycling bin, or take to a transfer station."],
+
+    "glass": [
+    "Rinse it and let it drip dry.",
+    "Bottles and jars only, any color.",
+    "No window glass, vases, Pyrex, light bulbs, or drinking glasses.",
+    "Beverage bottles have a 10 cent deposit, so return them to a redemption center for your money back.",
+    "Bin: curbside recycling box, or take to a transfer station."],
+
+    "metal": [
+    "Rinse food cans so no food is left.",
+    "Lids and labels are okay.",
+    "Empty metal water bottles and wiped-clean empty paint cans are okay too.",
+    "Soda and beer cans have a 10 cent deposit, so return them to a redemption center for your money back.",
+    "Bin: curbside recycling box, or take to a transfer station." ],
+
+    "paper": [
+    "Must be clean, dry, and free of food.",
+    "Newspaper, magazines, office paper, junk mail, and cereal boxes are all fine.",
+    "No shredded paper, paper plates, cups, napkins, tissues, waxed cardboard, or food-stained paper.",
+    "Bin: curbside recycling box, or take to a transfer station."],
+
+    "plastic": [
+    "Rinse and dry it.",
+    "Bottles, jars, jugs, tubs, and pots only, at least 2 by 2 inches, with the cap twisted on. Don't flatten them.",
+    "Straws are not recyclable.",
+    "Water and soda bottles have a 10 cent deposit, so return them to a redemption center for your money back.",
+    "Bin: curbside recycling box, or take to a transfer station.",
+    "Plastic bags and film do not go in the bin. Take them to a store drop-off like Albertsons, Safeway, Fred Meyer, or Winco."],
+
+    "plastic": [
+    "Rinse and dry it.",
+    "Bottles, jars, jugs, tubs, and pots only, at least 2 by 2 inches, with the cap twisted on. Don't flatten them.",
+    "Only plastics marked #1, #2, or #5 are accepted. Straws are not recyclable.",
+    "Water and soda bottles have a 10 cent deposit, so return them to a redemption center for your money back.",
+    "Bin: curbside recycling box, or take to a transfer station.",
+    "Plastic bags and film do not go in the bin. Take them to a store drop-off like Albertsons, Safeway, Fred Meyer, or Winco."],
+
+        "trash": [
+        "This can't be recycled.",
+        "Put it in the regular garbage.",
+        "If it's food-stained or has mixed materials, it usually belongs here too."]
 }
 
 dirty_words = ["greasy", "grease", "sticky", "wet", "stained", "oily", "liquid", "sauce"]
@@ -50,7 +89,7 @@ def predict():
     is_dirty = any(word in note for word in dirty_words)
     tip = recycling_tips[material]
     if is_dirty and material != "trash":
-        tip = "Clean it first: rinse it out and let it dry before recycling. " + tip
+        tip = ["Clean it first: rinse it out and let it dry before recycling."] + tip
     return render_template("index.html", material=material, confidence=round(confidence * 100), tip=tip, filename=filename, photo=photo_data, note=note_text)
 
 if __name__ == "__main__":
