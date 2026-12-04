@@ -4,22 +4,58 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Recycle Right</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
   </head>
   <body>
-    <h1>Recycle Right</h1>
-    <p>Recycling advice here follows Lane County, Oregon rules. Rules differ elsewhere.</p>
+    <h1>
+      <img
+        src="{{ url_for('static', filename='recycle.png') }}"
+        alt=""
+        class="logo"
+      />
+      Recycle Right
+    </h1>
+    <p>
+      Recycling advice here follows Lane County, Oregon rules. Rules differ
+      elsewhere.
+    </p>
+    <div class="layout">
+      <div class="card">
+        <h2>Capture or Upload</h2>
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+          <input type="file" name="photo" accept="image/*" required />
+          <input
+            type="text"
+            name="note"
+            placeholder="Optional: is it greasy, sticky, or has food left in it?"
+          />
+          <button type="submit">Check my item</button>
+          {% if filename %}
+          <p>Last file checked: {{ filename }}</p>
+          {% endif %}
+        </form>
+      </div>
 
-    <form action="/predict" method="POST" enctype="multipart/form-data">
-      <input type="file" name="photo" accept="image/*" required />
-      <input type="text" name="note" placeholder="Optional: is it greasy, sticky, or has food left in it?" />
-      <button type="submit">Check my item</button>
-    </form>
-
-    {% if material %}
-    <h2>This looks like: {{ material }}</h2>
-    <p>Confidence: {{ confidence }}%</p>
-    <p>{{ tip }}</p>
-    {% endif %} {% if message %}
+      {% if material %}
+      <div class="card result">
+        <img
+          src="data:image/jpeg;base64,{{ photo }}"
+          alt="Your uploaded item"
+          class="preview"
+        />
+        <h2>This looks like: {{ material }}</h2>
+        <p>Confidence: {{ confidence }}%</p>
+        {% if note %}
+        <p>Your note: {{ note }}</p>
+        {% endif %}
+        <p>{{ tip }}</p>
+      </div>
+      {% endif %}
+    </div>
+    {% if message %}
     <p>{{ message }}</p>
     {% endif %}
   </body>

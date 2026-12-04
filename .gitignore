@@ -1,5 +1,7 @@
 venv/
 __pycache__/
+.pytest_cache/
 .DS_Store
-dataset-resized/
-recycle_model.keras
+household-products/
+dataset-six/
+garbage-v2/

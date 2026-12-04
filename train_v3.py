@@ -1,5 +1,5 @@
 import tensorflow as tf
-dataset_dir = "dataset-resized"
+dataset_dir = "dataset-six"
 img_size = (180, 180)
 batch_size = 32
 
@@ -33,15 +33,14 @@ data_augmentation = tf.keras.Sequential([
     tf.keras.layers.RandomZoom(0.1)
 ])
 
+base_model = tf.keras.applications.MobileNetV2(input_shape=(180, 180, 3), include_top=False, weights="imagenet")
+base_model.trainable = False
 model = tf.keras.Sequential([
     data_augmentation,
-    tf.keras.layers.Rescaling(1./255),
-    tf.keras.layers.Conv2D(32, 3, activation="relu"),
-    tf.keras.layers.MaxPool2D(),
-    tf.keras.layers.Conv2D(64, 3, activation="relu"),
-    tf.keras.layers.MaxPool2D(),
-    tf.keras.layers.Flatten(),
-    tf.keras.layers.Dense(128, activation="relu"),
+    tf.keras.layers.Rescaling(1./127.5, offset=-1),
+    base_model,
+    tf.keras.layers.GlobalAveragePooling2D(),
+    tf.keras.layers.Dropout(0.2),
     tf.keras.layers.Dense(6)
 ])
 
@@ -57,4 +56,4 @@ history = model.fit(
     epochs=20
 )
 
-model.save("recycle_model.keras")
+model.save("recycle_model_v4.keras")
