@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image
 
 app = Flask(__name__)
-model = tf.keras.models.load_model("recycle_model.keras")
+model = tf.keras.models.load_model("recycle_model_v2.keras")
 class_names = ["cardboard", "glass", "metal", "paper", "plastic", "trash"]
 recycling_tips = {
     "cardboard": "Flatten it and keep it dry. Remove any tape or food-soiled parts.  Bin: curbside recycling bin if you have pickup, otherwise take it to the transfer station.",
