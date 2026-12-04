@@ -15,6 +15,8 @@ recycling_tips = {
     "trash": "This can't be recycled. Put it in the regular garbage. If it's food-stained or has mixed materials, it usually belongs here too."
 }
 
+dirty_words = ["greasy", "grease", "sticky", "wet", "stained", "oily", "liquid", "sauce" ]
+
 @app.route("/")
 def home():
     return render_template("index.html")
@@ -22,6 +24,7 @@ def home():
 @app.route("/predict", methods=["POST"])
 def predict():
     file = request.files["photo"]
+    note = request.form.get("note", "").lower()
     img = Image.open(file).convert("RGB").resize((180, 180))
     img_array = np.array(img)
     img_array = np.expand_dims(img_array, axis=0)
@@ -31,7 +34,11 @@ def predict():
     material = class_names[int(np.argmax(scores))]
     if confidence < 0.5:
         return render_template("index.html", message="Not sure about that one. Please try a clearer photo.")
-    return render_template("index.html", material=material, confidence=round(confidence * 100), tip=recycling_tips[material])
+    is_dirty = any(word in note for word in dirty_words)
+    tip = recycling_tips[material]
+    if is_dirty:
+        tip = "Clean it first: rinse it out and let it dry before recycling. " + tip
+    return render_template("index.html", material=material, confidence=round(confidence * 100), tip=tip)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5001)

@@ -11,6 +11,7 @@
 
     <form action="/predict" method="POST" enctype="multipart/form-data">
       <input type="file" name="photo" accept="image/*" required />
+      <input type="text" name="note" placeholder="Optional: is it greasy, sticky, or has food left in it?" />
       <button type="submit">Check my item</button>
     </form>
 
