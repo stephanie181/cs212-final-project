@@ -7,7 +7,7 @@ import io
 from PIL import Image, ImageOps
 
 app = Flask(__name__)
-model = tf.keras.models.load_model("recycle_model_v4.keras")
+model = tf.keras.models.load_model("recycle_model_v5.keras")
 class_names = ["cardboard", "glass", "metal", "paper", "plastic", "trash"]
 recycling_tips = {
     "cardboard": [
@@ -43,18 +43,10 @@ recycling_tips = {
     "Bin: curbside recycling box, or take to a transfer station.",
     "Plastic bags and film do not go in the bin. Take them to a store drop-off like Albertsons, Safeway, Fred Meyer, or Winco."],
 
-    "plastic": [
-    "Rinse and dry it.",
-    "Bottles, jars, jugs, tubs, and pots only, at least 2 by 2 inches, with the cap twisted on. Don't flatten them.",
-    "Only plastics marked #1, #2, or #5 are accepted. Straws are not recyclable.",
-    "Water and soda bottles have a 10 cent deposit, so return them to a redemption center for your money back.",
-    "Bin: curbside recycling box, or take to a transfer station.",
-    "Plastic bags and film do not go in the bin. Take them to a store drop-off like Albertsons, Safeway, Fred Meyer, or Winco."],
-
-        "trash": [
-        "This can't be recycled.",
-        "Put it in the regular garbage.",
-        "If it's food-stained or has mixed materials, it usually belongs here too."]
+    "trash": [
+    "This can't be recycled.",
+    "Put it in the regular garbage.",
+    "If it's food-stained or has mixed materials, it usually belongs here too."]
 }
 
 dirty_words = ["greasy", "grease", "sticky", "wet", "stained", "oily", "liquid", "sauce"]
@@ -84,7 +76,7 @@ def predict():
     scores = tf.nn.softmax(predictions[0])
     confidence = float(np.max(scores))
     material = class_names[int(np.argmax(scores))]
-    if confidence < 0.5:
+    if confidence < 0.6:
         return render_template("index.html", message=f"Not sure about that one (best guess: {material}, {round(confidence * 100)}%). Please try a clearer photo.", filename=filename, photo=photo_data, note=note_text)
     is_dirty = any(word in note for word in dirty_words)
     tip = recycling_tips[material]
