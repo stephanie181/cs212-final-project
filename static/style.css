@@ -1,10 +1,61 @@
 body {
   font-family: system-ui, sans-serif;
-  max-width: 1100px;
+  margin: 0;
+  background: linear-gradient(160deg, #dcebd2, #a9cf98);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #2b2b2b;
+}
+
+.container {
+  max-width: 900px;
   margin: 40px auto;
   padding: 0 20px;
-  background: #bdf995;
-  color: #2b2b2b;
+}
+
+.site-header {
+  background: #fbfcf9;
+  box-shadow: 0 1px 8px rgba(23, 59, 43, 0.08);
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column ;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #173b2b;
+}
+
+.brand .logo {
+  height: 28px;
+}
+
+.hero-title {
+  text-align: center;
+  font-size: 2rem;
+}
+
+.hero-sub {
+  text-align: center;
+  color: #4f5f55;
+  margin-bottom: 15px;
+}
+
+.notice {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4f5f55;
 }
 
 .card {
@@ -52,8 +103,71 @@ input[type="text"] {
 }
 .preview {
   width: 100%;
-  max-height: 180px;
+  max-height: 130px;
   object-fit: contain;
   border-radius: 12px;
   margin-bottom: 16px;
+}
+
+.result p {
+  margin: 6px 0;
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #4f5f55;
+}
+
+.placeholder h2 {
+  font-size: 1.3rem;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin-top: 3px;
+  counter-reset: step;
+  text-align: left;
+}
+
+.steps li {
+  counter-increment: step;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.steps li::before {
+  content: counter(step);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #24583d;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tips {
+  padding-left: 20px;
+  margin: 8px 0 0;
+}
+
+.tips li {
+  margin: 6px 0;
+}
+
+.tips-title {
+  font-size: 1rem;
+  margin: 12px 0 0;
+  color:  #173b2b;
 }

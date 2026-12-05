@@ -10,54 +10,82 @@
     />
   </head>
   <body>
-    <h1>
-      <img
-        src="{{ url_for('static', filename='recycle.png') }}"
-        alt=""
-        class="logo"
-      />
-      Recycle Right
-    </h1>
-    <p>
-      Recycling advice here follows Lane County, Oregon rules. Rules differ
-      elsewhere.
-    </p>
-    <div class="layout">
-      <div class="card">
-        <h2>Capture or Upload</h2>
-        <form action="/predict" method="POST" enctype="multipart/form-data">
-          <input type="file" name="photo" accept="image/*" required />
-          <input
-            type="text"
-            name="note"
-            placeholder="Optional: is it greasy, sticky, or has food left in it?"
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <img
+            src="{{ url_for('static', filename='recycle.png') }}"
+            alt=""
+            class="logo"
           />
-          <button type="submit">Check my item</button>
-          {% if filename %}
-          <p>Last file checked: {{ filename }}</p>
-          {% endif %}
-        </form>
+          <span>Recycle Right</span>
+        </div>
+        <p class="notice">
+          Follows Lane County, Oregon recycling rules. Rules differ elsewhere.
+        </p>
       </div>
+    </header>
 
-      {% if material %}
-      <div class="card result">
-        <img
-          src="data:image/jpeg;base64,{{ photo }}"
-          alt="Your uploaded item"
-          class="preview"
-        />
-        <h2>This looks like: {{ material }}</h2>
-        <p>Confidence: {{ confidence }}%</p>
-        {% if note %}
-        <p>Your note: {{ note }}</p>
-        {% endif %} {% for line in tip %}
-        <p>{{ line }}</p>
-        {% endfor %}
+    <main class="container">
+      <h1 class="hero-title">Sort Your Recycling With AI</h1>
+      <p class="hero-sub">Upload a photo and find out how to recycle it</p>
+      <div class="layout">
+        <div class="card">
+          <h2>Upload a Photo</h2>
+          <form action="/predict" method="POST" enctype="multipart/form-data">
+            <input type="file" name="photo" accept="image/*" required />
+            <input
+              type="text"
+              name="note"
+              placeholder="Optional: is it greasy, sticky, or has food left in it?"
+            />
+            <button type="submit">Check my item</button>
+            {% if filename %}
+            <p>Last file checked: {{ filename }}</p>
+            {% endif %}
+          </form>
+        </div>
+
+        {% if material %}
+        <div class="card result">
+          <img
+            src="data:image/jpeg;base64,{{ photo }}"
+            alt="Your uploaded item"
+            class="preview"
+          />
+          <h2>This looks like: {{ material }}</h2>
+          <p>Confidence: {{ confidence }}%</p>
+          {% if note %}
+          <p>Your note: {{ note }}</p>
+          {% endif %}
+          <h3 class="tips-title">Recycling tips:</h3>
+          <ul class="tips">
+            {% for line in tip %}
+            <li>{{ line }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% elif message %}
+        <div class="card result">
+          <img
+            src="data:image/jpeg;base64,{{ photo }}"
+            alt="Your uploaded item"
+            class="preview"
+          />
+          <h2>Hmm, not sure</h2>
+          <p>{{ message }}</p>
+        </div>
+        {% else %}
+        <div class="card placeholder">
+          <h2>Your result will appear here</h2>
+          <ol class="steps">
+            <li>Upload a photo of one item</li>
+            <li>Add a note if it's dirty or greasy</li>
+            <li>Get Lane County recycling tips</li>
+          </ol>
+        </div>
+        {% endif %}
       </div>
-      {% endif %}
-    </div>
-    {% if message %}
-    <p>{{ message }}</p>
-    {% endif %}
+    </main>
   </body>
 </html>
