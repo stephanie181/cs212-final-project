@@ -1,7 +1,9 @@
 # Recycle Right
+
 A web app that identifies the material of a household item from a photo and tells you how to recycle it, following Lane County, Oregon rules.
 
 ## How to run
+
 1. Open a terminal in the project folder.
 2. Create a virtual environment:
    - Mac: `python3 -m venv venv`
@@ -16,15 +18,19 @@ A web app that identifies the material of a household item from a photo and tell
 6. Open http://127.0.0.1:5001 in your browser.
 
 ## Run the tests
+
 With the environment on, run `pytest`. All 3 tests should pass.
 
 ## How the model was made
+
 The model is saved as `recycle_model_v5.keras`, so you don't need to train anything to run the app. To retrain it, download the Recyclable and Household Waste Classification dataset from Kaggle into a folder called `household-products`, run `prepare_data.py` to sort the photos into six groups, then run `train_v5.py`. To check the model's accuracy for each class, run `evaluate.py`.
 
 ## How well it works
+
 The model got about 90% right on a held-out set of 2,060 photos it hadn't seen during training. It can still make mistakes, like telling clear glass jars apart from plastic. If the model is less than 60% sure, the app asks for a clearer photo instead of guessing. Recycling advice follows Lane County, Oregon rules and may differ elsewhere.
 
 ## Earlier version (v4) results
+
 v4 used the same MobileNetV2 setup without fine-tuning. Its model file has since been replaced by v5.
 
 ```
@@ -43,6 +49,7 @@ v4 used the same MobileNetV2 setup without fine-tuning. Its model file has since
 ## v5 Results (fine-tuned model)
 
 ### What changed from v4
+
 - Added `RandomContrast(0.2)` to the data augmentation layers.
 - Added a fine-tuning round: after the first 20 epochs, MobileNetV2's top layers were unfrozen (the first 100 layers and all BatchNormalization layers stayed frozen) and trained for 10 more epochs with a low learning rate (1e-5).
 - Raised the app's low-confidence cutoff from 0.5 to 0.6, so unsure predictions ask for a clearer photo instead of guessing.
@@ -69,8 +76,14 @@ Trash precision improved from 0.70 to 0.82, so fewer recyclable items are wrongl
 | Rao's jar | glass | plastic (80%) | plastic (71%) |
 | Tissue box | cardboard | trash (77%) | not sure (50%) |
 
+| Suave bottle (glossy, opaque green) | plastic | metal (98%) |
+| Suave bottle (different scent) | plastic | not tested | plastic (92%) |
+| Suave bottle (clear, light green shampoo) | plastic | not tested | plastic (98%) |
+
 ### Known limitations
+
 - **Glass vs. plastic:** Glass is still the weakest class. Clear glass jars with large labels are sometimes classified as plastic (24 glass validation images were predicted as plastic).
+- **Shiny plastic vs. metal:** Glossy, opaque plastic bottles can be classified as metal, sometimes with very high confidence. A glossy green Suave bottle was labeled metal (98%), while a different, clear Suave bottle with light green shampoo inside was correctly labeled plastic (98%). This suggests the model has learned "shiny surface" as a sign of metal. It also shows that high confidence does not always mean a correct answer, so the 60% check can't catch every mistake.
 - **Trash as a catch-all:** The trash class includes many different items (cups, clothing, shoes, styrofoam), so unfamiliar objects sometimes lean toward trash.
 - **Dataset vs. real-world photos:** The model scores higher on dataset images than on everyday photos with busy backgrounds, multiple items, or unusual labels.
 - **Low-confidence check:** Predictions under 60% confidence show a "not sure" message instead of a recycling tip.
