@@ -1,3 +1,11 @@
+"""
+    Stephanie Rodriguez
+    12/07/2026
+    Used Claude.ai for debugging and tutoring
+    tests the model on the validation photos and prints a
+    classification report and confusion matrix.
+"""
+
 import tensorflow as tf
 import numpy as np
 from sklearn.metrics import classification_report, confusion_matrix

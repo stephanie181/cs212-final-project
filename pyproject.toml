@@ -1,0 +1,16 @@
+[project]
+name = "recycle-right"
+version = "1.0.0"
+description = "ai model trained to classify household items to teach how to recycle them"
+authors = [{ name = "Stephanie Rodriguez" }]
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "Flask==3.1.3",
+    "tensorflow==2.22.0",
+    "numpy==2.5.5",
+    "pillow==13.0.0",
+    "scikit-learn==1.9.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]

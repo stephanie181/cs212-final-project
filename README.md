@@ -1,13 +1,23 @@
 # Recycle Right
+- Created by Stephanie Rodriguez, CS212 December 2026
+- Used Claude for debugging and tutoring
 
 A web app that identifies the material of a household item from a photo and tells you how to recycle it, following Lane County, Oregon rules.
+
+## Requirements
+
+- **Python 3.14** is required. Python 3.15 will not work because TensorFlow does not support it yet.
+- Check your version:
+  - Mac: `python3 --version`
+  - Windows: `python --version`
+- If you don't have 3.14, download it from [python.org/downloads](https://www.python.org/downloads/).
 
 ## How to run
 
 1. Open a terminal in the project folder.
 2. Create a virtual environment:
-   - Mac: `python3 -m venv venv`
-   - Windows: `python -m venv venv`
+   - Mac: `python3.14 -m venv venv`
+   - Windows: `py -3.14 -m venv venv`
 3. Turn it on:
    - Mac: `source venv/bin/activate`
    - Windows: `venv\Scripts\activate`
@@ -19,7 +29,7 @@ A web app that identifies the material of a household item from a photo and tell
 
 ## Run the tests
 
-With the environment on, run `pytest`. All 3 tests should pass.
+With the environment on, run `pytest`. All 4 tests should pass.
 
 ## How the model was made
 
@@ -57,6 +67,7 @@ v4 used the same MobileNetV2 setup without fine-tuning. Its model file has since
 ### Validation results (2,060 images the model did not train on)
 
 | Class | v4 recall | v5 recall |
+| --- | --- | --- |
 | cardboard | 0.95 | 0.95 |
 | glass | 0.77 | 0.84 |
 | metal | 0.87 | 0.95 |
@@ -70,13 +81,13 @@ Trash precision improved from 0.70 to 0.82, so fewer recyclable items are wrongl
 ### Real-world test images (from Google Images)
 
 | Item | Should be | v4 | v5 |
+| --- | --- | --- | --- |
 | Sierra Mist cans | metal | trash (86%) | metal (91%) |
 | Pink soda can | metal | trash (52%) | metal (97%) |
 | Signature Select jar | glass | glass (59%) | glass (84%) |
 | Rao's jar | glass | plastic (80%) | plastic (71%) |
 | Tissue box | cardboard | trash (77%) | not sure (50%) |
-
-| Suave bottle (glossy, opaque green) | plastic | metal (98%) |
+| Suave bottle (glossy, opaque green) | plastic | metal | metal (98%) |
 | Suave bottle (different scent) | plastic | not tested | plastic (92%) |
 | Suave bottle (clear, light green shampoo) | plastic | not tested | plastic (98%) |
 

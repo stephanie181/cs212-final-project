@@ -1,24 +1,33 @@
+"""
+    Stephanie Rodriguez
+    12/07/2026
+    Used Claude.ai for debugging and tutoring
+
+    Trains the v5 model with MobileNetV2 transfer learning and
+    fine-tuning, then saves it as recycle_model_v5.keras.
+"""
+
 import tensorflow as tf
 dataset_dir = "dataset-six"
 img_size = (180, 180)
 batch_size = 32
 
 train_ds = tf.keras.utils.image_dataset_from_directory(
-dataset_dir,
-validation_split = 0.2,
-subset="training",
-seed=123,
-image_size=img_size,
-batch_size=batch_size
+    dataset_dir,
+    validation_split=0.2,
+    subset="training",
+    seed=123,
+    image_size=img_size,
+    batch_size=batch_size
 )
 
 val_ds = tf.keras.utils.image_dataset_from_directory(
-dataset_dir,
-validation_split = 0.2,
-subset="validation",
-seed=123,
-image_size=img_size,
-batch_size=batch_size
+    dataset_dir,
+    validation_split=0.2,
+    subset="validation",
+    seed=123,
+    image_size=img_size,
+    batch_size=batch_size
 )
 
 class_names = train_ds.class_names
@@ -34,7 +43,9 @@ data_augmentation = tf.keras.Sequential([
     tf.keras.layers.RandomContrast(0.2)
 ])
 
-base_model = tf.keras.applications.MobileNetV2(input_shape=(180, 180, 3), include_top=False, weights="imagenet")
+base_model = tf.keras.applications.MobileNetV2(input_shape=(180, 180, 3),
+                                               include_top=False,
+                                               weights="imagenet")
 base_model.trainable = False
 model = tf.keras.Sequential([
     data_augmentation,
